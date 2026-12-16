@@ -1,132 +1,175 @@
-import Card from "../components/Card";
-import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import {
+  FaArrowRight,
+  FaBolt,
+  FaCss3Alt,
+  FaHtml5,
+  FaJs,
+  FaLayerGroup,
+  FaMobileAlt,
+  FaReact,
+  FaRoute,
+} from "react-icons/fa";
+import portrait from "../images/photo_2024-06-13_23-23-07.jpg";
+import { PROFILE, PROJECTS, SKILLS } from "../data/portfolioData";
+import ContactSection from "../components/ContactSection";
 
+const SKILL_ICONS = {
+  HTML5: <FaHtml5 />,
+  CSS3: <FaCss3Alt />,
+  "JavaScript (ES6+)": <FaJs />,
+  React: <FaReact />,
+  Redux: <FaLayerGroup />,
+  "React Router": <FaRoute />,
+  "Framer Motion": <FaBolt />,
+  "Responsive Design": <FaMobileAlt />,
+};
 
-export default function Aboutme(){
-    return<div className="about">
+export default function Aboutme() {
+  return (
+    <div>
+      {/* ABOUT HERO */}
+      <section className="section-compact" style={{ paddingTop: "48px" }}>
+        <div className="container">
+          <motion.div
+            className="about-hero-card"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+          >
+            <img
+              src={portrait}
+              alt="Yosef Tanu"
+              className="about-avatar"
+            />
+            <div>
+              <span className="section-eyebrow">About Me</span>
+              <h1 className="section-title" style={{ marginBottom: "6px" }}>
+                Turning ideas into{" "}
+                <span className="gradient-text">engaging interfaces</span>
+              </h1>
+              <p className="about-lead">
+                Hi, I&apos;m <strong>{PROFILE.name}</strong>, a passionate{" "}
+                <strong>front-end developer</strong> who loves transforming concepts
+                into clean, responsive, and user-friendly websites. I enjoy writing
+                maintainable code and bringing designs to life with thoughtful,
+                interactive features that elevate the user experience.
+              </p>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "12px",
+                  marginTop: "22px",
+                }}
+              >
+                <a href="#contact" className="btn btn-primary">
+                  <span>Let&apos;s Work Together</span>
+                  <FaArrowRight />
+                </a>
+                <Link to="/#projects" className="btn btn-secondary">
+                  <span>View Featured Projects</span>
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
-        <div className="aboutparagraph">
-            <p className="para" style={{textAlign:"center", lineHeight:"30px",fontFamily:"revert",fontSize:"18px",fontWeight:"400"}}>
-                Hi, <span className="im" style={{fontSize:"20",fontWeight:"550"}}>I'm Yosef Tanu</span>, a passionate <span style={{fontSize:"20",fontWeight:"550"}}>front-end developer</span> who loves turning ideas into
-               beautiful, responsive, and user-friendly websites.I enjoy crafting clean, efficient code and bringing designes to life to life with  
-                interactive features that enhance the user experience
+      {/* SKILLS BENTO */}
+      <section className="section-compact">
+        <div className="container">
+          <div className="section-header">
+            <span className="section-eyebrow">Tech Stack</span>
+            <h2 className="section-title">
+              Skills &amp; <span className="gradient-text">Capabilities</span>
+            </h2>
+            <p className="section-subtitle">
+              Focused on modern front-end fundamentals, scalable React architecture,
+              and polished visual motion.
             </p>
+          </div>
+
+          <div className="skills-bento">
+            {SKILLS.map((group) => (
+              <motion.div
+                key={group.category}
+                className="bento-card"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45 }}
+              >
+                <h3 className="bento-card-title">{group.category}</h3>
+                <div className="skill-items-grid">
+                  {group.items.map((skill) => (
+                    <div key={skill.name} className="skill-tile">
+                      <span className="skill-tile-icon">
+                        {SKILL_ICONS[skill.name]}
+                      </span>
+                      <div>
+                        <div className="skill-tile-name">{skill.name}</div>
+                        <div className="skill-tile-level">{skill.level}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
+      </section>
 
+      {/* STORY & PROJECT HIGHLIGHTS */}
+      <section className="section-compact">
+        <div className="container">
+          <div className="bio-projects-grid">
+            <motion.div
+              className="bento-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45 }}
+            >
+              <span className="section-eyebrow">My Journey</span>
+              <h3 className="bento-card-title" style={{ marginTop: "6px" }}>
+                How did I get into coding &amp; design?
+              </h3>
+              <p className="story-text">
+                I started coding out of a genuine passion for problem solving and
+                curiosity about how modern web products work under the hood.
+              </p>
+              <p className="story-text" style={{ marginBottom: 0 }}>
+                Today, I focus on building user-friendly React applications—combining
+                structured state management, responsive CSS layouts, and smooth
+                animations so every visitor enjoys an intuitive experience.
+              </p>
+            </motion.div>
 
-        <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.2, ease: "easeOut" }}
-      viewport={{ once: true }}   // animates only the first time
-        >
-
-        <div className="card">
-
-
-            <div className="aboutcard">
-            
-                <h3>profession</h3>
-                <div className="about-proffesion">
-
-                <Card name={ 
-                <div className="pros">
-
-                    <div className="htmlcss">
-                        <span className="pro1">HTML</span>
-                        <span className="pro2">CSS</span>
-                    </div>
-
-                    <div className="javareact">
-                        <span className="pro">JAVASCRIPT(js)</span> 
-                        <span className="pro">REACT</span>
-                    </div>
-                </div> 
-                }/>
+            <motion.div
+              className="bento-card"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+            >
+              <span className="section-eyebrow">Project Highlights</span>
+              <h3 className="bento-card-title" style={{ marginTop: "6px" }}>
+                What I&apos;ve Built
+              </h3>
+              {PROJECTS.map((project) => (
+                <div key={project.id} className="highlight-item">
+                  <div className="highlight-item-title">{project.title}</div>
+                  <div className="highlight-item-desc">{project.summary}</div>
                 </div>
-                    
-            </div >
-
-            <div className="aboutprofession">                   
-                <div className="aboutcard2">
-                
-                    <h3>Bio</h3>
-                    <div className="about-proffesion">
-
-                        <Card name={ 
-                        <div className="pros">
-
-                            <div className="htmlcss">
-                                <h4>How did I got into coding/design?</h4>
-                                <span className="pro3">
-                                    I started coding with a passion for problem solving
-                                    now I focus on creating user-friendly React apps.
-                                </span>
-
-                                {/* <h4>simple Projects Highlight</h4>
-                                <span className="pro4">
-                                    Portfolio Website: built with React & Bootstrap
-                                    Calculator App: using Redux
-                                </span> */}
-                            </div>
-                        </div> 
-                        }/>
-
-                    </div>
-                </div>
-
-                <div className="aboutcard3">
-                
-                    <h3>simple Projects</h3>
-                    <div className="about-proffesion">
-
-                    <Card name={ 
-                    <div className="pros">
-
-                        <div className="htmlcss">
-                            {/* <h4>How did I got into coding/design?</h4>
-                            <span className="pro3">
-                                I started coding with a passion for problem solving
-                                now I focus on creating user-friendly React apps.
-                            </span> */}
-
-                            <span className="pro4">
-                                <ul>
-                                    <li style={{padding:"15px"}}> Advanced level Calculator app: built with React(include react redux) and JAVASCRIPT</li> 
-                                    <li> Simple Taskmanager app: react and JAVASCRIPT</li>
-                                </ul> 
-                            </span>
-                        </div>
-
-                        {/* <div className="javareact">
-                            <span className="pro">JAVASCRIPT(js)</span> 
-                            <span className="pro">REACT</span>
-                        </div> */}
-                    </div> 
-                    }/>
-                    </div>
-                </div>
-                
-            </div> 
-
+              ))}
+            </motion.div>
+          </div>
         </div>
-        </motion.div>
+      </section>
 
-        <a className="aboutbutton"  href="Footer">Let's Work Together</a>
-
-        <Footer/>        
-
+      <ContactSection />
     </div>
+  );
 }
-
-
-
-                
-
-                
-
-
-
-            
-        

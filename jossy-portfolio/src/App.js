@@ -1,39 +1,22 @@
-
-import './App.css';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Home from './pages/Home';
-import Layout from './components/Layout';
-import Aboutme from './pages/Aboutme';
-import Footer from './components/Footer';
-
+import "./App.css";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import Layout from "./components/Layout";
+import Aboutme from "./pages/Aboutme";
 
 function App() {
   return (
-      <div>
-
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Layout/>}>
-            <Route index element={<Home/>}/>
-            <Route path="Aboutme" element={<Aboutme/>}/>
-              <Route path="Footer" element={<Footer/>}/>
-               
-  {/*//           <Route path=":id" element={<UsersPro/>}/>
-  //           <Route path="Cata" >
-  //             <Route index element={<Cata/>}/>
-  //             <Route path="Electronics" element={<Electronics/>}/>
-  //           </Route>
-  //           <Route path="*" element={<NotFound/>}/> */}
-          
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      
-      </div>
-    
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="aboutme" element={<Aboutme />} />
+          <Route path="Aboutme" element={<Aboutme />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
 export default App;
-
-

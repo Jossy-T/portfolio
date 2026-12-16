@@ -1,7 +1,5 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { FaGithub } from "react-icons/fa";
 
-export default function Icons(){
-    return<>
-       <FontAwesomeIcon icon={byPrefixAndName.fab['github']} size="lg" style={{color: "#050505",}} />
-    </>
+export default function Icons() {
+  return <FaGithub size={20} aria-label="GitHub" />;
 }

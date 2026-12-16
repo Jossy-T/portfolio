@@ -1,22 +1,84 @@
-import { FaBeer, FaGithub, FaInstagram, FaLinkedin, FaPhone, FaTelegram } from 'react-icons/fa';
-import { FaMessage, FaPadlet, FaVoicemail } from 'react-icons/fa6';
-import { MdEmail } from 'react-icons/md';
-export default function Footer(){
-    return<div className='footer'>
-        <div className='footer2'>
-            <h3><a href="https://t.me/@y1o2s3e4" target='_blank' rel='noopener noreferrer'><FaTelegram /></a> </h3>
-            <h3><a href="https://www.instagram.com/username" target='_blank' rel='noopener noreferrer'><FaInstagram /></a> </h3>
-            <h3><a href="https://www.linkedin.com/useername" target='_blank' rel='noopener noreferrer'><FaLinkedin /></a> </h3>
-            <h3><a href="https://github.com/YourGitHubUsername" target="_blank" rel="noopener noreferrer"><FaGithub/></a></h3>
+import { Link } from "react-router-dom";
+import {
+  FaGithub,
+  FaInstagram,
+  FaLinkedin,
+  FaPhone,
+  FaTelegram,
+} from "react-icons/fa";
+import { MdEmail } from "react-icons/md";
+import { PROFILE } from "../data/portfolioData";
+
+const SOCIAL_ICONS = {
+  Telegram: <FaTelegram />,
+  GitHub: <FaGithub />,
+  LinkedIn: <FaLinkedin />,
+  Instagram: <FaInstagram />,
+};
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <Link to="/" className="brand-link">
+              <span className="brand-mark">{PROFILE.shortBrand}</span>
+              <span>{PROFILE.name}</span>
+            </Link>
+            <p
+              style={{
+                color: "var(--text-muted)",
+                fontSize: "0.9rem",
+                marginTop: "10px",
+                maxWidth: "360px",
+                lineHeight: 1.6,
+              }}
+            >
+              Front-End Web Developer crafting responsive, accessible, and
+              interactive React applications.
+            </p>
+          </div>
+
+          <div className="footer-links">
+            <Link to="/">Home</Link>
+            <Link to="/aboutme">About</Link>
+            <a href={`mailto:${PROFILE.email}`}>
+              <MdEmail style={{ verticalAlign: "middle", marginRight: "6px" }} />
+              Email
+            </a>
+            <a href={PROFILE.phoneHref}>
+              <FaPhone style={{ verticalAlign: "middle", marginRight: "6px" }} />
+              {PROFILE.phone}
+            </a>
+          </div>
+
+          <div className="social-pill-row">
+            {PROFILE.socials.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-circle"
+                aria-label={item.label}
+                title={item.label}
+              >
+                {SOCIAL_ICONS[item.label]}
+              </a>
+            ))}
+          </div>
         </div>
 
-        <div className='phone-message'>
-            <h3><a href="mailto:yoseftanu994@gmail.com"><MdEmail/>: yoseftanu994@gmail.com</a></h3>
-            <h3><FaPhone/>: +251 985175239</h3>
+        <div className="footer-bottom">
+          <span>
+            &copy; {year} {PROFILE.name}. All rights reserved.
+          </span>
+          <span>Built with React &amp; Framer Motion</span>
         </div>
-
-
-        <h4 style={{color:"white", textAlign:"center",}}>2025 portfolio. All rights are reserved</h4>
-    </div>
-
+      </div>
+    </footer>
+  );
 }

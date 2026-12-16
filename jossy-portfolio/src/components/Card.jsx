@@ -1,7 +1,3 @@
-
-export default function Card(props){
-    return<>
-    
-    {props.name}
-    </>
+export default function Card({ children, name, className = "" }) {
+  return <div className={className}>{children ?? name}</div>;
 }
